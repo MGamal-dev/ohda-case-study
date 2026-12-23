@@ -30,7 +30,7 @@ I direct the engineering work with AI coding agents. I accept each release again
 
 | Area | What it does |
 |---|---|
-| Point of sale | Fast Arabic (RTL) checkout that works offline as a PWA and syncs when the connection returns |
+| Point of sale | Fast Arabic (RTL) checkout that keeps selling offline and syncs when the connection returns. The other screens need a connection |
 | Inventory | Every stock change goes through a stock-movement record valued at weighted average cost |
 | Accounting | Money stored as integer piasters (no rounding errors), with a full audit trail |
 | Multi-tenant SaaS | Each shop is isolated with row-level security; a feature catalog turns modules on per plan |
@@ -38,14 +38,14 @@ I direct the engineering work with AI coding agents. I accept each release again
 
 ## 4. Key product decisions
 
-1. **Offline-first, not online-only.** The shop's internet connection is the real constraint. Every sale is accepted on the device, then synced through an endpoint that can be retried safely, so a retry never creates a duplicate.
+1. **A checkout that keeps selling offline.** The shop's internet connection is the real constraint. Every sale is accepted on the device, then synced through an endpoint that can be retried safely, so a retry never creates a duplicate.
 2. **Correct numbers before quick features.** Integer money and movement-based stock came before reports, because a report built on wrong data is worse than no report.
-3. **Three pricing tiers (349 / 599 / 999 EGP per month).** The prices came from a review of local competitors. A small shop can start cheap and add modules as it grows.
+3. **Three pricing tiers (349 / 499 / 999 EGP per month).** The prices came from a review of local competitors. A small shop can start cheap and add modules as it grows.
 
 ## 5. Results so far
 
 - Replaced Loyverse at the first client in November 2026. The client pays a monthly subscription.
-- Migrated **168 items, 152 customers and 232 receipts** from Loyverse. The migrated totals match Loyverse to the piaster.
+- Moved the client's items, customers and receipts from Loyverse, with totals matching to the piaster.
 - In the first month of building: **~180 commits, 60 database migrations and 600+ automated tests**.
 
 ## 6. Stack
